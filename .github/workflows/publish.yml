@@ -125,3 +125,22 @@ jobs:
         env:
           VERSION: ${{ needs.build.outputs.release }}
         run: npm publish "./release/futuremail-sdk-$VERSION.tgz" --registry=https://registry.npmjs.org/ --access public --tag latest --provenance --ignore-scripts
+
+  verify:
+    needs: [build, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distribution
+          path: release
+      - name: Compare public downloads with the tested artifacts
+        env:
+          VERSION: ${{ needs.build.outputs.release }}
+        run: |
+          # The version metadata can appear minutes before the archive.
+          url="https://registry.npmjs.org/@futuremail/sdk/-/sdk-$VERSION.tgz"
+          curl -fsSL --max-time 30 --retry 48 --retry-all-errors --retry-delay 15 \
+            "$url" -o public.tgz
+          cmp "release/futuremail-sdk-$VERSION.tgz" public.tgz
