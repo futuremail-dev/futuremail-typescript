@@ -3,7 +3,13 @@
 Send and receive email from your application with the [FutureMail API](https://futuremail.dev/developers).
 The client supports Node.js 20+ and Bun. Keep your API key on the server.
 
-## Build and install
+## Install from [npm](https://www.npmjs.com/package/@futuremail/sdk)
+
+```sh
+bun add @futuremail/sdk
+```
+
+## Build from source
 
 Clone this repository and build a local package with Bun. These commands do not require access to any private packages.
 
@@ -14,7 +20,7 @@ bun test
 bun pm pack
 ```
 
-From your application, run `bun add /path/to/futuremail-sdk-0.1.0.tgz` with the path to the generated archive.
+To test the local build in an application, run `bun add` with the path to the generated archive.
 
 ## Send a test email
 
