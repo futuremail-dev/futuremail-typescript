@@ -1,0 +1,45 @@
+{
+  "name": "@futuremail/sdk",
+  "version": "0.1.0",
+  "description": "FutureMail SDK for TypeScript and JavaScript",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "bun test tests",
+    "build": "bun build.ts",
+    "prepack": "bun run build"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "peerDependencies": {
+    "@react-email/render": "*"
+  },
+  "peerDependenciesMeta": {
+    "@react-email/render": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/bun": "latest"
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "homepage": "https://futuremail.dev/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/futuremail-dev/futuremail-typescript.git"
+  }
+}
